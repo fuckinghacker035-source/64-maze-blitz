@@ -10,8 +10,10 @@ def solve_bitboard(grid, w, start, goal):
     va = fa
     vb = fb
     da = db = 0
+    step = 0
     while fa and fb:
-        if fa.bit_count() > fb.bit_count():
+        step += 1
+        if step & 1 == 0 and fa.bit_count() > fb.bit_count():
             fa, fb = fb, fa
             va, vb = vb, va
             da, db = db, da
@@ -88,7 +90,7 @@ def main():
         grid = b"".join(rows)
         start = grid.find(83)
         goal = grid.find(69)
-        if grid.count(35) * 100 > len(grid) * 45:
+        if grid.count(35) * 100 > len(grid) * 35:
             ans = solve_list(grid, w, start, goal)
         else:
             ans = solve_bitboard(grid, w, start, goal)
